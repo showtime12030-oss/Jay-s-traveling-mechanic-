@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jay's Traveling Mechanic | Mobile Auto Repair</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'display': ['Bebas Neue', 'sans-serif'],
+                        'sans': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'mech-orange': '#FF6B35',
+                        'mech-dark': '#1A1A1A',
+                        'mech-gray': '#2D2D2D',
+                        'mech-light': '#F5F5F5',
+                    },
+                    animation: {
+                        'spin-slow': 'spin 20s linear infinite',
+                        'bounce-slow': 'bounce 3s infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-text {
+            background: linear-gradient(135deg, #FF6B35 0%, #FF8C42 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .service-card:hover .service-icon {
+            transform: rotate(360deg) scale(1.1);
+        }
+        .service-icon {
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .hero-pattern {
+            background-image: radial-gradient(circle at 1px 1px, rgba(255,107,53,0.15) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+        .tool-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        .gear-spin {
+            animation: spin 10s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="font-sans bg-mech-dark text-white overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="glass-effect border-b border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-20">
+                    <div class="flex items-center space-x-3 group cursor-pointer" onclick="window.scrollTo(0,0)">
+                        <div class="relative w-12 h-12 bg-mech-orange rounded-lg flex items-center justify-center transform group-hover:rotate-12 transition-transform duration-300">
+                            <i class="fas fa-wrench text-2xl text-white"></i>
+                        </div>
+                        <div>
+                            <h1 class="font-display text-2xl tracking-wider text-white">JAY'S</h1>
+                            <p class="text-xs text-mech-orange font-semibold tracking-widest">TRAVELING MECHANIC</p>
+                        </div>
+                    </div>
+                    
+                    <div class="hidden md:flex items-center space-x-8">
+                        <a href="#services" class="text-gray-300 hover:text-mech-orange transition-colors text-sm font-medium uppercase tracking-wider">Services</a>
+                        <a href="#about" class="text-gray-300 hover:text-mech-orange transition-colors text-sm font-medium uppercase tracking-wider">About</a>
+                        <a href="#testimonials" class="text-gray-300 hover:text-mech-orange transition-colors text-sm font-medium uppercase tracking-wider">Reviews</a>
+                        <a href="#contact" class="bg-mech-orange hover:bg-orange-600 text-white px-6 py-3 rounded-full font-semibold transition-all transform hover:scale-105 hover:shadow-lg hover:shadow-orange-500/30">
+                            Book Now
+                        </a>
+                    </div>
+
+                    <button class="md:hidden text-white text-2xl" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass-effect border-t border-white/10">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#services" class="block px-3 py-2 text-gray-300 hover:text-mech-orange hover:bg-white/5 rounded-lg">Services</a>
+                <a href="#about" class="block px-3 py-2 text-gray-300 hover:text-mech-orange hover:bg-white/5 rounded-lg">About</a>
+                <a href="#testimonials" class="block px-3 py-2 text-gray-300 hover:text-mech-orange hover:bg-white/5 rounded-lg">Reviews</a>
+                <a href="#contact" class="block px-3 py-2 text-mech-orange font-semibold">Book Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <!-- Animated Background Elements -->
+        <div class="absolute inset-0 hero-pattern opacity-30"></div>
+        <div class="absolute top-20 left-10 w-64 h-64 bg-mech-orange/20 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute bottom-20 right-10 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 2s;"></div>
+        
+        <!-- Floating Tools Decoration -->
+        <div class="absolute top-1/4 left-10 text-mech-orange/20 text-6xl tool-float hidden lg:block" style="animation-delay: 0s;">
+            <i class="fas fa-screwdriver-wrench"></i>
+        </div>
+        <div class="absolute bottom-1/3 right-20 text-mech-orange/20 text-5xl tool-float hidden lg:block" style="animation-delay: 2s;">
+            <i class="fas fa-oil-can"></i>
+        </div>
+        <div class="absolute top-1/3 right-1/4 text-mech-orange/10 text-4xl tool-float hidden lg:block" style="animation-delay: 4s;">
+            <i class="fas fa-car-battery"></i>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-8 animate-fade-in-up">
+                <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                <span class="text-sm text-gray-300 uppercase tracking-widest">Available 24/7 in Your Area</span>
+            </div>
+
+            <h1 class="font-display text-5xl md:text-7xl lg:text-8xl mb-6 leading-tight">
+                MECHANIC THAT<br>
+                <span class="gradient-text">COMES TO YOU</span>
+            </h1>
+
+            <p class="text-xl md:text-2xl text-gray-400 mb-10 max-w-2xl mx-auto font-light">
+                Professional auto repair at your doorstep. No tow trucks. No waiting rooms. Just pure convenience.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
+                <a href="#contact" class="group relative px-8 py-4 bg-mech-orange rounded-full font-bold text-lg overflow-hidden transition-all hover:scale-105 hover:shadow-2xl hover:shadow-orange-500/40">
+                    <span class="relative z-10">Get Instant Quote</span>
+                    <div class="absolute inset-0 bg-gradient-to-r from-orange-600 to-mech-orange transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></div>
+                </a>
+                <a href="tel:+1234567890" class="px-8 py-4 border-2 border-white/20 rounded-full font-semibold text-lg hover:bg-white/5 transition-all flex items-center gap-3">
+                    <i class="fas fa-phone-alt text-mech-orange"></i>
+                    <span>(123) 456-7890</span>
+                </a>
+            </div>
+
+            <!-- Stats -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
+                <div class="text-center">
+                    <div class="text-4xl font-display text-mech-orange mb-1 counter" data-target="15">0</div>
+                    <div class="text-sm text-gray-400 uppercase tracking-wider">Years Experience</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-display text-mech-orange mb-1 counter" data-target="5000">0</div>
+                    <div class="text-sm text-gray-400 uppercase tracking-wider">Cars Fixed</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-display text-mech-orange mb-1 counter" data-target="99">0</div>
+                    <div class="text-sm text-gray-400 uppercase tracking-wider">% Satisfaction</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-display text-mech-orange mb-1 counter" data-target="30">0</div>
+                    <div class="text-sm text-gray-400 uppercase tracking-wider">Min Response</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce-slow">
+            <div class="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center pt-2">
+                <div class="w-1 h-2 bg-mech-orange rounded-full animate-pulse"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-5xl md:text-6xl mb-4">OUR <span class="text-mech-orange">SERVICES</span></h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">From routine maintenance to complex repairs, we handle it all at your location.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Service Card 1 -->
+                <div class="service-card group relative bg-mech-gray rounded-2xl p-8 border border-white/5 hover:border-mech-orange/50 transition-all duration-300 hover:transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-orange-500/10">
+                    <div class="service-icon w-16 h-16 bg-mech-orange/10 rounded-xl flex items-center justify-center mb-6 text-mech-orange text-3xl">
+                        <i class="fas fa-oil-can"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 group-hover:text-mech-orange transition-colors">Oil Change</h3>
+                    <p class="text-gray-400 mb-4">Full synthetic and conventional oil changes with filter replacement at your home or office.</p>
+                    <div class="flex items-center text-mech-orange font-semibold text-sm">
+                        <span>From $49</span>
+                        <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-2 transition-transform"></i>
+                    </div>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="service-card group relative bg-mech-gray rounded-2xl p-8 border border-white/5 hover:border-mech-orange/50 transition-all duration-300 hover:transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-orange-500/10">
+                    <div class="service-icon w-16 h-16 bg-mech-orange/10 rounded-xl flex items-center justify-center mb-6 text-mech-orange text-3xl">
+                        <i class="fas fa-car-battery"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 group-hover:text-mech-orange transition-colors">Battery Service</h3>
+                    <p class="text-gray-400 mb-4">Testing, replacement, and installation. We bring the right battery for your vehicle.</p>
+                    <div class="flex items-center text-mech-orange font-semibold text-sm">
+                        <span>From $89</span>
+                        <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-2 transition-transform"></i>
+                    </div>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div class="service-card group relative bg-mech-gray rounded-2xl p-8 border border-white/5 hover:border-mech-orange/50 transition-all duration-300 hover:transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-orange-500/10">
+                    <div class="service-icon w-16 h-16 bg-mech-orange/10 rounded-xl flex items-center justify-center mb-6 text-mech-orange text-3xl">
+                        <i class="fas fa-tire"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 group-hover:text-mech-orange transition-colors">Brake Repair</h3>
+                    <p class="text-gray-400 mb-4">Pad replacement, rotor resurfacing, and complete brake system diagnostics.</p>
+                    <div class="flex items-center text-mech-orange font-semibold text-sm">
+                        <span>From $129</span>
+                        <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-2 transition-transform"></i>
+                    </div>
+                </div>
+
+                <!-- Service Card 4 -->
+                <div class="service-card group relative bg-mech-gray rounded-2xl p-8 border border-white/5 hover:border-mech-orange/50 transition-all duration-300 hover:transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-orange-500/10">
+                    <div class="service-icon w-16 h-16 bg-mech-orange/10 rounded-xl flex items-center justify-center mb-6 text-mech-orange text-3xl">
+                        <i class="fas fa-engine"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 group-hover:text-mech-orange transition-colors">Diagnostics</h3>
+                    <p class="text-gray-400 mb-4">Check engine light diagnosis, computer scanning, and electrical system testing.</p>
+                    <div class="flex items-center text-mech-orange font-semibold text-sm">
+                        <span>From $59</span>
+                        <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-2 transition-transform"></i>
+                    </div>
+                </div>
+
+                <!-- Service Card 5 -->
+                <div class="service-card group relative bg-mech-gray rounded-2xl p-8 border border-white/5 hover:border-mech-orange/50 transition-all duration-300 hover:transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-orange-500/10">
+                    <div class="service-icon w-16 h-16 bg-mech-orange/10 rounded-xl flex items-center justify-center mb-6 text-mech-orange text-3xl">
+                        <i class="fas fa-snowflake"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 group-hover:text-mech-orange transition-colors">AC Service</h3>
+                    <p class="text-gray-400 mb-4">Refrigerant recharge, leak detection, and AC system repair for all makes.</p>
+                    <div class="flex items-center text-mech-orange font-semibold text-sm">
+                        <span>From $79</span>
+                        <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-2 transition-transform"></i>
+                    </div>
+                </div>
+
+                <!-- Service Card 6 -->
+                <div class="service-card group relative bg-mech-gray rounded-2xl p-8 border border-white/5 hover:border-mech-orange/50 transition-all duration-300 hover:transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-orange-500/10">
+                    <div class="service-icon w-16 h-16 bg-mech-orange/10 rounded-xl flex items-center justify-center mb-6 text-mech-orange text-3xl">
+                        <i class="fas fa-truck-pickup"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 group-hover:text-mech-orange transition-colors">Pre-Purchase Inspection</h3>
+                    <p class="text-gray-400 mb-4">Comprehensive 150-point inspection before you buy. Detailed report included.</p>
+                    <div class="flex items-center text-mech-orange font-semibold text-sm">
+                        <span>From $149</span>
+                        <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-2 transition-transform"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-mech-gray/30 to-transparent"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="relative">
+                    <div class="absolute -inset-4 bg-mech-orange/20 rounded-3xl blur-2xl"></div>
+                    <div class="relative bg-mech-gray rounded-2xl p-8 border border-white/10">
+                        <div class="aspect-square rounded-xl overflow-hidden bg-gradient-to-br from-mech-orange to-orange-600 flex items-center justify-center">
+                            <i class="fas fa-user-gear text-9xl text-white/90"></i>
+                        </div>
+                        <div class="absolute -bottom-6 -right-6 bg-mech-dark border border-white/10 rounded-2xl p-6 shadow-2xl">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-green-500/20 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-check text-green-500 text-xl"></i>
+                                </div>
+                                <div>
+                                    <div class="text-2xl font-bold">ASE</div>
+                                    <div class="text-sm text-gray-400">Certified Master</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h2 class="font-display text-5xl md:text-6xl mb-6">MEET <span class="text-mech-orange">JAY</span></h2>
+                    <div class="space-y-6 text-gray-300 text-lg leading-relaxed">
+                        <p>
+                            With over 15 years of experience working at dealerships and independent shops, I realized that most people dread going to the mechanic. The waiting, the uncertainty, the hassle of getting there—it's all unnecessary.
+                        </p>
+                        <p>
+                            That's why I started Jay's Traveling Mechanic. I bring the shop to you, whether you're at home, work, or stuck on the side of the road. My fully-equipped service van has everything needed to handle 90% of repairs on the spot.
+                        </p>
+                        <p>
+                            <span class="text-mech-orange font-semibold">My promise:</span> Honest diagnostics, fair pricing, and quality work backed by a 12-month/12,000-mile warranty on all repairs.
+                        </p>
+                    </div>
+
+                    <div class="mt-8 grid grid-cols-2 gap-6">
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-shield-alt text-mech-orange text-2xl"></i>
+                            <div>
+                                <div class="font-bold">Licensed & Insured</div>
+                                <div class="text-sm text-gray-400">Full coverage protection</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-award text-mech-orange text-2xl"></i>
+                            <div>
+                                <div class="font-bold">ASE Certified</div>
+                                <div class="text-sm text-gray-400">Master technician</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-clock text-mech-orange text-2xl"></i>
+                            <div>
+                                <div class="font-bold">On-Time Guarantee</div>
+                                <div class="text-sm text-gray-400">Or $25 off your service</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-hand-holding-usd text-mech-orange text-2xl"></i>
+                            <div>
+                                <div class="font-bold">Price Match</div>
+                                <div class="text-sm text-gray-400">We'll beat any written quote</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="py-24 bg-mech-gray/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-5xl md:text-6xl mb-4">HOW IT <span class="text-mech-orange">WORKS</span></h2>
+                <p class="text-gray-400 text-lg">Three simple steps to get your car fixed without leaving your house.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 relative">
+                <!-- Connecting Line -->
+                <div class="hidden md:block absolute top-1/4 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-mech-orange to-transparent opacity-30"></div>
+
+                <!-- Step 1 -->
+                <div class="relative text-center">
+                    <div class="w-20 h-20 bg-mech-orange rounded-full flex items-center justify-center text-3xl font-bold mx-auto mb-6 relative z-10 border-4 border-mech-dark">
+                        1
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Book Online</h3>
+                    <p class="text-gray-400">Select your service, choose a time slot, and tell us where to meet you. Takes less than 2 minutes.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative text-center">
+                    <div class="w-20 h-20 bg-mech-orange rounded-full flex items-center justify-center text-3xl font-bold mx-auto mb-6 relative z-10 border-4 border-mech-dark">
+                        2
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">We Come To You</h3>
+                    <p class="text-gray-400">Jay arrives in a fully-equipped service van. No need to be present—just leave the keys.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative text-center">
+                    <div class="w-20 h-20 bg-mech-orange rounded-full flex items-center justify-center text-3xl font-bold mx-auto mb-6 relative z-10 border-4 border-mech-dark">
+                        3
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Drive Happy</h3>
+                    <p class="text-gray-400">Pay only after the job is done. Digital invoice and warranty info sent to your email.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-24 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden opacity-10 pointer-events-none">
+            <i class="fas fa-quote-right text-[400px] absolute -top-20 -left-20 text-mech-orange"></i>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-5xl md:text-6xl mb-4">CUSTOMER <span class="text-mech-orange">LOVE</span></h2>
+                <div class="flex justify-center gap-1 text-mech-orange text-2xl mb-4">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="text-gray-400">Rated 4.9/5 from over 500+ reviews</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-mech-gray rounded-2xl p-8 border border-white/5 hover:border-mech-orange/30 transition-all">
+                    <div class="flex text-mech-orange mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 mb-6 italic">"Jay saved me from missing an important meeting. My car wouldn't start at home, and he was there within 20 minutes. Replaced the starter in my driveway while I worked from home."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-mech-orange to-orange-600 rounded-full flex items-center justify-center font-bold text-lg">MK</div>
+                        <div>
+                            <div class="font-bold">Michael K.</div>
+                            <div class="text-sm text-gray-400">Honda Accord Owner</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-mech-gray rounded-2xl p-8 border border-white/5 hover:border-mech-orange/30 transition-all">
+                    <div class="flex text-mech-orange mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 mb-6 italic">"Finally, a mechanic who explains things without talking down to me. Showed me exactly what was wrong with my brakes and why. Price was better than the shop too!"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center font-bold text-lg">SR</div>
+                        <div>
+                            <div class="font-bold">Sarah R.</div>
+                            <div class="text-sm text-gray-400">Toyota Camry Owner</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-mech-gray rounded-2xl p-8 border border-white/5 hover:border-mech-orange/30 transition-all">
+                    <div class="flex text-mech-orange mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 mb-6 italic">"Used Jay for a pre-purchase inspection on a used BMW. He found issues the dealer tried to hide. Saved me from a $5,000 mistake. Worth every penny!"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-full flex items-center justify-center font-bold text-lg">DJ</div>
+                        <div>
+                            <div class="font-bold">David J.</div>
+                            <div class="text-sm text-gray-400">BMW 3-Series Owner</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-mech-gray/30 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div>
+                    <h2 class="font-display text-5xl md:text-6xl mb-6">BOOK <span class="text-mech-orange">NOW</span></h2>
+                    <p class="text-gray-400 text-lg mb-8">Ready to get your car fixed? Fill out the form and we'll get back to you within 30 minutes.</p>
+                    
+                    <div class="space-y-6 mb-8">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-mech-orange/10 rounded-lg flex items-center justify-center text-mech-orange">
+                                <i class="fas fa-phone-alt text-xl"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm text-gray-400">Call or Text</div>
+                                <div class="text-xl font-bold">(123) 456-7890</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-mech-orange/10 rounded-lg flex items-center justify-center text-mech-orange">
+                                <i class="fas fa-envelope text-xl"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm text-gray-400">Email</div>
+                                <div class="text-xl font-bold">jay@travelingmechanic.com</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-mech-orange/10 rounded-lg flex items-center justify-center text-mech-orange">
+                                <i class="fas fa-clock text-xl"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm text-gray-400">Hours</div>
+                                <div class="text-xl font-bold">Mon-Sat: 7AM - 8PM</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-mech-dark rounded-2xl p-6 border border-white/10">
+                        <h3 class="font-bold text-lg mb-4 flex items-center gap-2">
+                            <i class="fas fa-map-marker-alt text-mech-orange"></i>
+                            Service Areas
+                        </h3>
+                        <p class="text-gray-400 mb-4">We currently service within 25 miles of downtown, including:</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-white/5 rounded-full text-sm">Downtown</span>
+                            <span class="px-3 py-1 bg-white/5 rounded-full text-sm">Midtown</span>
+                            <span class="px-3 py-1 bg-white/5 rounded-full text-sm">Uptown</span>
+                            <span class="px-3 py-1 bg-white/5 rounded-full text-sm">Westside</span>
+                            <span class="px-3 py-1 bg-white/5 rounded-full text-sm">Eastside</span>
+                            <span class="px-3 py-1 bg-white/5 rounded-full text-sm">North Hills</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-mech-gray rounded-2xl p-8 border border-white/10">
+                    <form id="bookingForm" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">First Name</label>
+                                <input type="text" required class="w-full bg-mech-dark border border-white/10 rounded-lg px-4 py-3 focus:outline-none focus:border-mech-orange transition-colors" placeholder="John">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Last Name</label>
+                                <input type="text" required class="w-full bg-mech-dark border border-white/10 rounded-lg px-4 py-3 focus:outline-none focus:border-mech-orange transition-colors" placeholder="Doe">
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Phone</label>
+                                <input type="tel" required class="w-full bg-mech-dark border border-white/10 rounded-lg px-4 py-3 focus:outline-none focus:border-mech-orange transition-colors" placeholder="(123) 456-7890">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Email</label>
+                                <input type="email" required class="w-full bg-mech-dark border border-white/10 rounded-lg px-4 py-3 focus:outline-none focus:border-mech-orange transition-colors" placeholder="john@example.com">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Service Needed</label>
+                            <select required class="w-full bg-mech-dark border border-white/10 rounded-lg px-4 py-3 focus:outline-none focus:border-mech-orange transition-colors text-gray-300">
+                                <option value="">Select a service...</option>
+                                <option value="oil">Oil Change</option>
+                                <option value="brakes">Brake Repair</option>
+                                <option value="battery">Battery Service</option>
+                                <option value="diagnostic">Diagnostic</option>
+                                <option value="ac">AC Service</option>
+                                <option value="inspection">Pre-Purchase Inspection</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Vehicle Year</label>
+                                <input type="number" required class="w-full bg-mech-dark border border-white/10 rounded-lg px-4 py-3 focus:outline-none focus:border-mech-orange transition-colors" placeholder="2020">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Vehicle Make/Model</label>
+                                <input type="text" required class="w-full bg-mech-dark border border-white/10 rounded-lg px-4 py-3 focus:outline-none focus:border-mech-orange transition-colors" placeholder="Toyota Camry">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Preferred Date & Time</label>
+                            <input type="datetime-local" required class="w-full bg-mech-dark border border-white/10 rounded-lg px-4 py-3 focus:outline-none focus:border-mech-orange transition-colors text-gray-300">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Service Address</label>
+                            <textarea required rows="2" class="w-full bg-mech-dark border border-white/10 rounded-lg px-4 py-3 focus:outline-none focus:border-mech-orange transition-colors" placeholder="Enter the address where service is needed..."></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Additional Details</label>
+                            <textarea rows="3" class="w-full bg-mech-dark border border-white/10 rounded-lg px-4 py-3 focus:outline-none focus:border-mech-orange transition-colors" placeholder="Describe the issue or any specific concerns..."></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-mech-orange hover:bg-orange-600 text-white font-bold py-4 rounded-lg transition-all transform hover:scale-[1.02] hover:shadow-lg hover:shadow-orange-500/30 flex items-center justify-center gap-2 group">
+                            <span>Request Appointment</span>
+                            <i class="fas fa-arrow-right transform group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+
+                        <p class="text-center text-sm text-gray-400">
+                            <i class="fas fa-lock mr-1"></i>
+                            Your information is secure and never shared.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-mech-dark border-t border-white/10 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-2">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-10 h-10 bg-mech-orange rounded-lg flex items-center justify-center">
+                            <i class="fas fa-wrench text-xl text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-xl tracking-wider">JAY'S</h3>
+                            <p class="text-xs text-mech-orange font-semibold tracking-widest">TRAVELING MECHANIC</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mb-6 max-w-md">
+                        Professional mobile auto repair bringing the shop to your doorstep. Licensed, insured, and ASE certified for your peace of mind.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-mech-orange transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-mech-orange transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-mech-orange transition-colors">
+                            <i class="fab fa-yelp"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-mech-orange transition-colors">
+                            <i class="fab fa-google"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#services" class="text-gray-400 hover:text-mech-orange transition-colors">Services</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-mech-orange transition-colors">About Jay</a></li>
+                        <li><a href="#testimonials" class="text-gray-400 hover:text-mech-orange transition-colors">Reviews</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-mech-orange transition-colors">Book Now</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Contact</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-phone text-mech-orange"></i>
+                            (123) 456-7890
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-envelope text-mech-orange"></i>
+                            jay@travelingmechanic.com
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-clock text-mech-orange"></i>
+                            Mon-Sat: 7AM - 8PM
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-500 text-sm">
+                    © 2026 Jay's Traveling Mechanic. All rights reserved.
+                </p>
+                <div class="flex gap-6 text-sm text-gray-500">
+                    <a href="#" class="hover:text-mech-orange transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-mech-orange transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-mech-gray rounded-2xl p-8 max-w-md w-full border border-mech-orange/30 transform scale-95 opacity-0 transition-all duration-300" id="modalContent">
+            <div class="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-check text-green-500 text-3xl"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-center mb-2">Request Received!</h3>
+            <p class="text-gray-400 text-center mb-6">Thanks for booking with Jay's Traveling Mechanic. We'll contact you within 30 minutes to confirm your appointment.</p>
+            <button onclick="closeModal()" class="w-full bg-mech-orange hover:bg-orange-600 text-white font-bold py-3 rounded-lg transition-colors">
+                Got it!
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass-effect');
+            } else {
+                navbar.classList.remove('glass-effect');
+            }
+        });
+
+        // Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200;
+
+        const animateCounters = () => {
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const count = +counter.innerText;
+                const inc = target / speed;
+
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + inc);
+                    setTimeout(animateCounters, 20);
+                } else {
+                    counter.innerText = target + (target === 99 ? '%' : target === 30 ? 'min' : '+');
+                }
+            });
+        };
+
+        // Intersection Observer for counters
+        const observerOptions = {
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        const statsSection = document.querySelector('.counter').parentElement.parentElement;
+        if (statsSection) {
+            observer.observe(statsSection);
+        }
+
+        // Form Handling
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show success modal
+            const modal = document.getElementById('successModal');
+            const modalContent = document.getElementById('modalContent');
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            setTimeout(() => {
+                modalContent.classList.remove('scale-95', 'opacity-0');
+                modalContent.classList.add('scale-100', 'opacity-100');
+            }, 10);
+            
+            // Reset form
+            this.reset();
+        });
+
+        function closeModal() {
+            const modal = document.getElementById('successModal');
+            const modalContent = document.getElementById('modalContent');
+            
+            modalContent.classList.remove('scale-100', 'opacity-100');
+            modalContent.classList.add('scale-95', 'opacity-0');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 300);
+        }
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                }
+            });
+        });
+
+        // Close modal on outside click
+        document.getElementById('successModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
